@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --noir: #060605;
+  --gold: #dcb264;
+  --gold-bright: #f6e3ac;
+  --gold-deep: #8f6b24;
+  --cream: #f4efe2;
+  --line: rgba(220, 178, 100, 0.28);
+}
+
+html {
+  background: var(--noir);
+}
+
+body {
+  @apply bg-noir text-cream font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold-deep);
+  color: var(--noir);
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--noir);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2418;
+  border-radius: 8px;
+  border: 2px solid var(--noir);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
+
+/* ---------- glass ---------- */
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 21, 13, 0.72),
+    rgba(13, 12, 9, 0.55)
+  );
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 1px 0 rgba(246, 227, 172, 0.08) inset,
+    0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* sheen que sigue el cursor (variables seteadas por JS) */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(246, 227, 172, 0.09),
+    transparent 65%
+  );
+}
+.glass:hover::after {
+  opacity: 1;
+}
+
+.glass-hover {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 178, 100, 0.55);
+  box-shadow:
+    0 1px 0 rgba(246, 227, 172, 0.12) inset,
+    0 30px 70px -28px rgba(0, 0, 0, 0.9),
+    0 0 40px -18px rgba(220, 178, 100, 0.45);
+}
+
+/* ---------- texto dorado ---------- */
+.text-gilded {
+  background: linear-gradient(115deg, #8f6b24 0%, #f6e3ac 45%, #dcb264 70%, #8f6b24 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* hairline dorada */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+/* ---------- accesibilidad ---------- */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
